@@ -1,6 +1,11 @@
 import type { AnalysisResponse } from '../types/analysis'
 import type { AssistantResponse } from '../types/assistant'
 
+// Configure the API URL for local and cloud environments
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || '/api'
+).replace(/\/+$/, '')
+
 // Define the backend health response
 export interface HealthResponse {
   status: string
@@ -20,7 +25,7 @@ async function post<T>(
   endpoint: string,
   body: object,
 ): Promise<T> {
-  const response = await fetch(`/api/${endpoint}`, {
+  const response = await fetch(`${API_BASE_URL}/${endpoint}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -54,10 +59,10 @@ export function askContract(
 export async function checkHealth(): Promise<HealthCheckResult> {
   const startedAt = performance.now()
 
-  const response = await fetch('/api/health', {
+  const response = await fetch(`${API_BASE_URL}/health`, {
     method: 'GET',
     cache: 'no-store',
-    signal: AbortSignal.timeout(5_000),
+    signal: AbortSignal.timeout(90_000),
   })
 
   if (!response.ok) {
