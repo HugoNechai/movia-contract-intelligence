@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Application design tokens */
+@theme {
+  --color-brand-950: #102637;
+  --color-brand-900: #173448;
+  --color-brand-800: #21465e;
+  --color-brand-600: #346b87;
+
+  --color-canvas: #f4f6f9;
+  --color-panel: #ffffff;
+  --color-border: #e2e8ef;
+
+  --color-ink: #172b3a;
+  --color-muted: #64748b;
+
+  --color-positive: #16835d;
+  --color-negative: #b94747;
+  --color-caution: #a76b16;
+}
+
+/* Global application styles */
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  color: #172b3a;
+  background: #f4f6f9;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid #346b87;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #dce8f0;
+  color: #102637;
+}
